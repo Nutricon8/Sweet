@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "23569820647",
+    "project_id": "sweet-80dba",
+    "storage_bucket": "sweet-80dba.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:23569820647:android:bd54f0d9e6dc07108deb42",
+        "android_client_info": {
+          "package_name": "com.nutricon.qd"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBHZ6XM2IeE0_udJ8K373c8dacy9VMvcs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
