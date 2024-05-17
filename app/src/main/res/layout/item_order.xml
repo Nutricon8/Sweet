@@ -17,7 +17,7 @@
         <View
             android:layout_width="5dp"
             android:layout_height="match_parent"
-            android:background="@color/purple_500"/>
+            android:background="@color/purple_200"/>
         <ImageView
             android:id="@+id/image"
             android:layout_width="match_parent"
@@ -26,7 +26,7 @@
             android:layout_gravity="center"
             android:foregroundGravity="center"
             android:scaleType="centerCrop"
-            android:src="@mipmap/ic_launcher_foreground"
+            android:src="@drawable/indica_bag"
             android:layout_margin="2dp"/>
 
         <LinearLayout
@@ -114,8 +114,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_weight="2.6"
+            android:layout_weight="2.5"
             android:orientation="vertical"
+            android:padding="5dp"
             >
 
             <ImageView
@@ -124,6 +125,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
                 android:src="@drawable/baseline_close_24"
+                android:background="@drawable/background_btn_amount"
                 />
 
         </LinearLayout>

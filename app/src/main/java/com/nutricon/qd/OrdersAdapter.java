@@ -8,10 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.firestore.FirebaseFirestore;
 import com.squareup.picasso.Picasso;
 
 import java.util.List;
@@ -20,6 +22,7 @@ public class OrdersAdapter extends RecyclerView.Adapter<OrdersAdapter.ViewHolder
     private final Context context;
     private final Activity activity;
     private final List<Order> orderList;
+    private final FirebaseFirestore db = FirebaseFirestore.getInstance();
 
     public OrdersAdapter(Activity activity, Context context, List<Order> orderList) {
         this.activity = activity;
@@ -39,25 +42,24 @@ public class OrdersAdapter extends RecyclerView.Adapter<OrdersAdapter.ViewHolder
         holder.setData(orderList.get(position));
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(context, SingleOrderActivity.class);
-            intent.putExtra("position", position);
+            intent.putExtra("id", orderList.get(position).getId());
             activity.startActivity(intent);
         });
 
-
         holder.itemView.findViewById(R.id.btnRemove).setOnClickListener(v -> {
-            orderList.remove(position);
-            OrderManager orderManager = new OrderManager(context);
-            orderManager.deleteOrder(position);
+            db.collection("orders").document(orderList.get(position).getId())
+                    .delete()
+                    .addOnSuccessListener(aVoid -> {
+                        Toast.makeText(context, "Order Deleted!", Toast.LENGTH_SHORT).show();
+                    })
+                    .addOnFailureListener(e -> Toast.makeText(context, "Failed to delete order!", Toast.LENGTH_SHORT).show());
         });
-
-
     }
 
     @Override
     public int getItemCount() {
         return orderList.size();
     }
-
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView image;
@@ -67,8 +69,6 @@ public class OrdersAdapter extends RecyclerView.Adapter<OrdersAdapter.ViewHolder
         TextView date;
         TextView status;
         ImageView btnRemove;
-
-
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             image = itemView.findViewById(R.id.image);
@@ -96,11 +96,10 @@ public class OrdersAdapter extends RecyclerView.Adapter<OrdersAdapter.ViewHolder
                     break;
             }
             title.setText(order.getTitle());
-            amount.setText(order.getAmount() + " items(s)");
+            amount.setText(order.getAmount() + " item(s)");
             price.setText("Ksh" + order.getPrice());
             date.setText(order.getDate());
             status.setText(order.getStatus());
         }
-
     }
 }

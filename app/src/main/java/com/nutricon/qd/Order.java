@@ -1,5 +1,7 @@
 package com.nutricon.qd;
 
+import android.provider.Settings;
+
 import java.util.Date;
 import java.util.UUID;
 
@@ -14,15 +16,15 @@ public class Order {
     public String date;
     public String status;// completed/pending/canceled
 
-    public Order(String title, String price, String total, String amount, String username, String phone, String status) {
-        this.id = setId();
+    public Order(String id, String title, String price, String total, String amount, String username, String phone, String date, String status) {
+        this.id = id;
         this.title = title;
         this.price = price;
         this.total = total;
         this.amount = amount;
         this.username = username;
         this.phone = phone;
-        this.date = addDate();
+        this.date = date;
         this.status = status;
     }
 
@@ -62,18 +64,8 @@ public class Order {
         return status;
     }
 
-    public String addDate() {
-        //long time = new Date().getTime();
-        //return String.valueOf(time);
-        return "date here";
-    }
-
-    public void setStatus(String status) {
+    /*public void setStatus(String status) {
         this.status = status;
-    }
+    }*/
 
-    public String setId() {
-        UUID id = UUID.randomUUID();
-        return id.toString();
-    }
 }

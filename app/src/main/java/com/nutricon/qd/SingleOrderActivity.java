@@ -1,4 +1,5 @@
 package com.nutricon.qd;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -6,10 +7,7 @@ import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.ArrayList;
-
 public class SingleOrderActivity extends AppCompatActivity {
-    private Order order;
     Button btnCancel;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -18,23 +16,20 @@ public class SingleOrderActivity extends AppCompatActivity {
 
         btnCancel = findViewById(R.id.btnCancel);
 
-        Intent intent = new Intent();
-        int position = intent.getIntExtra("position", 0);
-        OrderManager orderManager = new OrderManager(this);
-        orderManager.loadOrders(this);
-        ArrayList<Order> orderArrayList = orderManager.returnOrders();
-        order = orderArrayList.get(position);
+        //Intent intent = new Intent();
+        //int position = intent.getIntExtra("position", 0);
 
         setData();
 
         btnCancel.setOnClickListener(v -> {
-            orderManager.cancelOrder(position);
+
         });
     }
 
     private void setData () {
-        if(order.getStatus().equals("Cancelled") || order.getStatus().equals("Completed")){
-            btnCancel.setVisibility(View.GONE);
-        }
+        //if(order.getStatus().equals("Cancelled") || order.getStatus().equals("Completed")){
+        //    btnCancel.setVisibility(View.GONE);
+        //}
+        btnCancel.setVisibility(View.GONE);
     }
 }
